@@ -1,22 +1,212 @@
-.choice-container{
-    display: flex;
-    margin-bottom: 0.5rem;
-    width: 100%;
-    font-size: 1.8rem;
-    border: 0.1rem solid rgb(86,165,235,0.25);
-    background-color: white;
-}
-.choice-prefix{
-    padding: 1.5rem 2.5rem;
-    background-color: #e38cef;
-}
-.choice-text{
-    padding: 1.5rem;
-}
-.choice-container:hover{
-    cursor: pointer;
-    box-shadow: 0 0.4rem 1.4rem 0 rgba(175, 86, 235, 0.5);
-    transform: translateY(-0.1rem);
-    transition: transform 150ms;
 
+.game-screen,
+.end-screen {
+    width: 100%;
+    max-width: 75rem;
+    padding: 3rem;
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 30px rgba(80, 30, 100, 0.1);
+}
+
+.game-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.small-heading {
+    font-size: 1.3rem;
+    color: #999;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.game-top h2 {
+    margin: 0.5rem 0 0;
+    color: #a33ac5;
+}
+
+.score-box {
+    text-align: right;
+}
+
+.progress-container {
+    width: 100%;
+    height: 1rem;
+    background: #eee;
+    border-radius: 2rem;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #a33ac5;
+    transition: width 0.3s;
+}
+
+.timer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.6rem;
+    margin-bottom: 2rem;
+    color: #666;
+}
+
+.timer-container strong {
+    color: #a33ac5;
+    font-size: 2.2rem;
+}
+
+#question {
+    font-size: 2.5rem;
+    line-height: 1.4;
+    margin-bottom: 2.5rem;
+}
+
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.choice-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 6rem;
+    text-align: left;
+    border: 2px solid #ead8f0;
+    background: white;
+    border-radius: 0.8rem;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.choice-container:hover:not(:disabled) {
+    border-color: #a33ac5;
+    background: #faf4fd;
+    transform: translateY(-2px);
+}
+
+.choice-prefix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 6rem;
+    flex-shrink: 0;
+    background: #a33ac5;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.choice-text {
+    padding: 1.5rem;
+    font-size: 1.7rem;
+}
+
+.choice-container:disabled {
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.choice-container.correct {
+    border-color: #28a745;
+    background: #e7f8ec;
+}
+
+.choice-container.correct .choice-prefix {
+    background: #28a745;
+}
+
+.choice-container.incorrect {
+    border-color: #dc3545;
+    background: #fde8ea;
+}
+
+.choice-container.incorrect .choice-prefix {
+    background: #dc3545;
+}
+
+.feedback {
+    min-height: 3rem;
+    margin-top: 2rem;
+    font-size: 1.7rem;
+    font-weight: bold;
+}
+
+.end-screen {
+    text-align: center;
+}
+
+.end-screen h1 {
+    font-size: 3.8rem;
+}
+
+.result-text {
+    margin: 2rem 0 1rem;
+}
+
+#final-score {
+    color: #a33ac5;
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+}
+
+#result-message {
+    margin-bottom: 2rem;
+    color: #666;
+}
+
+#username {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+    padding: 1.3rem;
+    margin: 0 auto 1.5rem;
+    font-size: 1.7rem;
+    border: 2px solid #ead8f0;
+    border-radius: 0.7rem;
+}
+
+.action-btn {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+    margin: 1rem auto;
+    padding: 1.3rem;
+    background: #a33ac5;
+    color: white;
+    border: none;
+    border-radius: 0.7rem;
+    font-size: 1.7rem;
+}
+
+.action-btn:hover {
+    background: #81269f;
+}
+
+@media (max-width: 600px) {
+    .game-screen,
+    .end-screen {
+        padding: 2rem 1.5rem;
+    }
+
+    #question {
+        font-size: 2rem;
+    }
+
+    .choice-text {
+        font-size: 1.5rem;
+    }
+
+    .game-top h2 {
+        font-size: 2.2rem;
+    }
 }

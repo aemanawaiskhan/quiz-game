@@ -1,38 +1,88 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz</title>
+    <title>Quiz Game</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="game.css">
 </head>
 <body>
-    <div class="container">
-        <div id="game" class="justify-center flex-column">
-            <h2 id="question">what is the answer to this question?</h2>
-            <div class="choice-container">
-                <p class="choice-prefix">A</p>
-                <p class="choice-text" data-number="1">choice 1</p>
-            </div>
-            <div class="choice-container">
-                <p class="choice-prefix">B</p>
-                <p class="choice-text" data-number="2">choice 1</p>
-            </div>
-            <div class="choice-container">
-                <p class="choice-prefix">C</p>
-                <p class="choice-text" data-number="3">choice 1</p>
-            </div>
-            <div class="choice-container">
-                <p class="choice-prefix">D</p>
-                <p class="choice-text" data-number="4">choice 1</p>
-            </div>
-           
+    <main class="container">
 
-            
+        <section id="game" class="game-screen">
 
-        </div>
-    </div>
+            <div class="game-top">
+                <div>
+                    <p class="small-heading">QUESTION</p>
+                    <h2 id="question-number">1 / 10</h2>
+                </div>
+
+                <div class="score-box">
+                    <p class="small-heading">SCORE</p>
+                    <h2 id="score">0</h2>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+
+            <div class="timer-container">
+                <span>Time remaining:</span>
+                <strong id="timer">15</strong>
+            </div>
+
+            <h2 id="question">Loading question...</h2>
+
+            <div id="choices" class="choices">
+                <button class="choice-container" data-number="1">
+                    <span class="choice-prefix">A</span>
+                    <span class="choice-text"></span>
+                </button>
+
+                <button class="choice-container" data-number="2">
+                    <span class="choice-prefix">B</span>
+                    <span class="choice-text"></span>
+                </button>
+
+                <button class="choice-container" data-number="3">
+                    <span class="choice-prefix">C</span>
+                    <span class="choice-text"></span>
+                </button>
+
+                <button class="choice-container" data-number="4">
+                    <span class="choice-prefix">D</span>
+                    <span class="choice-text"></span>
+                </button>
+            </div>
+
+            <p id="feedback" class="feedback"></p>
+
+        </section>
+
+        <section id="end-screen" class="end-screen hidden">
+            <h1>Quiz Completed!</h1>
+            <p class="result-text">Your final score:</p>
+            <h2 id="final-score">0 / 100</h2>
+            <p id="result-message"></p>
+
+            <input
+                type="text"
+                id="username"
+                maxlength="20"
+                placeholder="Enter your name"
+                aria-label="Your name"
+            >
+
+            <button id="save-score" class="action-btn">Save High Score</button>
+            <button id="restart-btn" class="action-btn">Play Again</button>
+            <a href="index.html" class="btn">Home</a>
+        </section>
+
+    </main>
+
     <script src="game.js"></script>
 </body>
 </html>
