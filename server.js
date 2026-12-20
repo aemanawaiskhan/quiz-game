@@ -93,6 +93,10 @@ Make all questions educational and factually accurate.
   }
 });
 
+app.get("/", (req, res) => {
+  res.redirect("/index.html");
+});
+
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
