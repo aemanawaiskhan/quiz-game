@@ -4,16 +4,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Game</title>
+
+    <title>QuizGen AI | Play Quiz</title>
+
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="game.css">
+
+    <style>
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 450px;
+            margin: 25px auto;
+        }
+
+        .stat-card {
+            padding: 18px 10px;
+            background: #f3eefe;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            color: #6c3bd1;
+            margin: 0 0 5px;
+        }
+
+        .stat-card p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        #final-score {
+            font-size: 36px;
+            color: #6c3bd1;
+        }
+
+        #username {
+            width: 100%;
+            max-width: 300px;
+            padding: 13px;
+            margin: 15px auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 10px auto;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #6c3bd1;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 400px) {
+            .result-stats {
+                gap: 10px;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
     <main class="container">
 
+        <!-- QUIZ SCREEN -->
         <section id="game" class="game-screen">
 
             <div class="game-top">
+
                 <div>
                     <p class="small-heading">QUESTION</p>
                     <h2 id="question-number">1 / 10</h2>
@@ -23,6 +99,7 @@
                     <p class="small-heading">SCORE</p>
                     <h2 id="score">0</h2>
                 </div>
+
             </div>
 
             <div class="progress-container">
@@ -37,35 +114,67 @@
             <h2 id="question">Loading question...</h2>
 
             <div id="choices" class="choices">
-                <button class="choice-container" data-number="1">
+
+                <button class="choice-container" data-number="0">
                     <span class="choice-prefix">A</span>
                     <span class="choice-text"></span>
                 </button>
 
-                <button class="choice-container" data-number="2">
+                <button class="choice-container" data-number="1">
                     <span class="choice-prefix">B</span>
                     <span class="choice-text"></span>
                 </button>
 
-                <button class="choice-container" data-number="3">
+                <button class="choice-container" data-number="2">
                     <span class="choice-prefix">C</span>
                     <span class="choice-text"></span>
                 </button>
 
-                <button class="choice-container" data-number="4">
+                <button class="choice-container" data-number="3">
                     <span class="choice-prefix">D</span>
                     <span class="choice-text"></span>
                 </button>
+
             </div>
 
             <p id="feedback" class="feedback"></p>
 
         </section>
 
+
+        <!-- RESULT SCREEN -->
         <section id="end-screen" class="end-screen hidden">
+
             <h1>Quiz Completed!</h1>
-            <p class="result-text">Your final score:</p>
-            <h2 id="final-score">0 / 100</h2>
+
+            <p class="result-text">Your Quiz Performance</p>
+
+            <h2 id="final-score">0 / 50</h2>
+
+            <div class="result-stats">
+
+                <div class="stat-card">
+                    <h3 id="correct-count">0</h3>
+                    <p>Correct Answers</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="wrong-count">0</h3>
+                    <p>Wrong Answers</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="accuracy">0%</h3>
+                    <p>Accuracy</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="time-taken">0 sec</h3>
+                    <p>Time Taken</p>
+                </div>
+
+            </div>
+
             <p id="result-message"></p>
 
             <input
@@ -76,13 +185,19 @@
                 aria-label="Your name"
             >
 
-            <button id="save-score" class="action-btn">Save High Score</button>
-            <button id="restart-btn" class="action-btn">Play Again</button>
-            <a href="index.html" class="btn">Home</a>
+            <button id="save-score" class="action-btn">
+                Save High Score
+            </button>
+
+            <button id="restart-btn" class="action-btn">
+                Create Another Quiz
+            </button>
+
         </section>
 
     </main>
 
     <script src="game.js"></script>
+
 </body>
 </html>

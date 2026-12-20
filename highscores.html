@@ -4,25 +4,252 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>High Scores</title>
+
+    <title>QuizGen AI | Performance Dashboard</title>
+
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="game.css">
+
+    <style>
+        .dashboard {
+            max-width: 90rem;
+            margin: auto;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-header h1 {
+            color: var(--primary);
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .dashboard-header p {
+            font-size: 1.5rem;
+            color: var(--muted);
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: 0 1rem 3rem rgba(68, 48, 120, 0.06);
+        }
+
+        .dashboard-card h2 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .dashboard-card p {
+            color: var(--muted);
+            font-size: 1.4rem;
+        }
+
+        .history-panel {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 1rem 3rem rgba(68, 48, 120, 0.06);
+        }
+
+        .history-panel h2 {
+            font-size: 2.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.8rem;
+            background: #faf9fe;
+            border: 1px solid #eeeaf5;
+            border-radius: 1.2rem;
+        }
+
+        .history-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .history-info p {
+            color: var(--muted);
+            font-size: 1.3rem;
+            line-height: 1.7;
+        }
+
+        .history-score {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .history-score strong {
+            display: block;
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .history-score span {
+            font-size: 1.3rem;
+            color: var(--muted);
+        }
+
+        .empty-history {
+            padding: 3rem 1rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 1.5rem;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+        }
+
+        .dashboard-actions a,
+        .dashboard-actions button {
+            width: auto;
+            min-width: 18rem;
+            padding: 1.4rem 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            text-decoration: none;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .dashboard-actions a {
+            background: var(--primary);
+            color: white;
+        }
+
+        .dashboard-actions button {
+            background: #fff0f0;
+            color: #d34e59;
+            border: 1px solid #f5d5d8;
+        }
+
+        .dashboard-actions button:hover {
+            background: #ffe1e3;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .history-panel {
+                padding: 1.5rem;
+            }
+
+            .history-item {
+                align-items: flex-start;
+            }
+
+            .history-score strong {
+                font-size: 1.6rem;
+            }
+
+            .dashboard-actions {
+                flex-direction: column;
+            }
+
+            .dashboard-actions a,
+            .dashboard-actions button {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
     <main class="container">
-        <section class="end-screen">
-            <h1>High Scores</h1>
 
-            <div id="high-scores-list"></div>
+        <section class="dashboard">
 
-            <button id="clear-scores" class="action-btn">
-                Clear High Scores
-            </button>
+            <header class="dashboard-header">
+                <div class="small-logo" style="margin: 0 auto 1.5rem;">Q</div>
 
-            <a href="index.html" class="btn">Go Home</a>
+                <h1>My Performance</h1>
+
+                <p>Track your learning journey and quiz progress.</p>
+            </header>
+
+
+            <!-- PERFORMANCE STATISTICS -->
+
+            <div class="dashboard-stats">
+
+                <div class="dashboard-card">
+                    <h2 id="total-attempts">0</h2>
+                    <p>Total Quizzes</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h2 id="best-score">0</h2>
+                    <p>Best Score</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h2 id="average-accuracy">0%</h2>
+                    <p>Average Accuracy</p>
+                </div>
+
+            </div>
+
+
+            <!-- QUIZ HISTORY -->
+
+            <section class="history-panel">
+
+                <h2>Quiz History</h2>
+
+                <div id="history-list" class="history-list"></div>
+
+            </section>
+
+
+            <!-- ACTIONS -->
+
+            <div class="dashboard-actions">
+
+                <a href="index.html">Create New Quiz</a>
+
+                <button id="clear-scores">
+                    Clear History
+                </button>
+
+            </div>
+
         </section>
+
     </main>
 
     <script src="highscores.js"></script>
+
 </body>
 </html>
