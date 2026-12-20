@@ -24,7 +24,7 @@ quizForm.addEventListener("submit", async (event) => {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/generate-quiz",
+            /api/generate-quiz,
             {
                 method: "POST",
                 headers: {

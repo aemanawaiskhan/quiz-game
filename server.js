@@ -16,8 +16,8 @@ const ai = new GoogleGenAI({
 app.use(cors());
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.send("QuizGen AI server is running!");
+app.get("/api/health", (req, res) => {
+  res.json({ message: "QuizGen AI server is running!" });
 });
 
 app.post("/api/generate-quiz", async (req, res) => {
