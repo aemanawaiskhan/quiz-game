@@ -9,12 +9,24 @@ quizForm.addEventListener("submit", async (event) => {
     const subject = document.getElementById("subject").value.trim();
     const topic = document.getElementById("topic").value.trim();
     const difficulty = document.getElementById("difficulty").value;
+    const educationLevel = document.getElementById("educationLevel").value;
+    const classLevel = document.getElementById("classLevel").value;
     const numberOfQuestions = Number(
         document.getElementById("questionCount").value
     );
 
-    if (!subject || !topic) {
-        message.textContent = "Please enter a subject and topic.";
+    const imageInput = document.getElementById("studyImage");
+    const imageFile = imageInput?.files?.[0];
+
+    if (!imageFile && (!subject || !topic)) {
+        message.textContent = "Enter a subject and topic, or upload a textbook image.";
+        return;
+    }
+
+    if (!Number.isInteger(numberOfQuestions) ||
+        numberOfQuestions < 1 ||
+        numberOfQuestions > 50) {
+        message.textContent = "Choose between 1 and 50 questions.";
         return;
     }
 
@@ -23,21 +35,40 @@ quizForm.addEventListener("submit", async (event) => {
     message.textContent = "AI is preparing your questions. Please wait...";
 
     try {
-        const response = await fetch(
-    "/api/generate-quiz",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    subject,
-                    topic,
-                    difficulty,
-                    numberOfQuestions
-                })
-            }
-        );
+        let image = null;
+
+        if (imageFile) {
+            image = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+
+                reader.onload = () => resolve({
+                    mimeType: imageFile.type,
+                    data: reader.result
+                });
+
+                reader.onerror = () => reject(
+                    new Error("Could not read the uploaded image.")
+                );
+
+                reader.readAsDataURL(imageFile);
+            });
+        }
+
+        const response = await fetch("/api/generate-quiz", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                subject,
+                topic,
+                difficulty,
+                educationLevel,
+                classLevel,
+                numberOfQuestions,
+                image
+            })
+        });
 
         const data = await response.json();
 
@@ -52,11 +83,16 @@ quizForm.addEventListener("submit", async (event) => {
 
         localStorage.setItem(
             "quizSettings",
-            JSON.stringify({ subject, topic, difficulty })
+            JSON.stringify({
+                subject,
+                topic,
+                difficulty,
+                educationLevel,
+                classLevel
+            })
         );
 
         message.textContent = "Quiz generated successfully!";
-
         window.location.href = "game.html";
 
     } catch (error) {

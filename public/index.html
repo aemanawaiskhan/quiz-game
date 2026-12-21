@@ -4,159 +4,211 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>QuizGen AI | Learn Smarter</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+<main class="container">
 
-    <main class="container">
+    <section id="welcome-screen" class="welcome-screen">
+        <div class="welcome-content">
+            <div class="logo-icon">Q</div>
+            <p class="brand-name">QUIZGEN AI</p>
+            <h1>Learn Smarter.<br><span>Test Better.</span></h1>
+            <p class="subtitle">
+                Your knowledge, your challenge, your progress.
+                Create personalized quizzes with the power of AI.
+            </p>
+            <button id="get-started" class="primary-btn">
+                Get Started <span>→</span>
+            </button>
+            <p class="welcome-note">
+                Your AI-powered learning journey starts here.
+            </p>
+        </div>
+        <div class="welcome-decoration decoration-one"></div>
+        <div class="welcome-decoration decoration-two"></div>
+    </section>
 
-        <!-- WELCOME PAGE -->
-        <section id="welcome-screen" class="welcome-screen">
+    <section id="selection-screen" class="selection-screen hidden">
+        <div class="selection-header">
+            <div class="small-logo">Q</div>
+            <p class="brand-name">QUIZGEN AI</p>
+        </div>
 
-            <div class="welcome-content">
+        <div class="selection-card">
+            <p class="section-label">CREATE YOUR EXPERIENCE</p>
+            <h1>Create Your Quiz</h1>
+            <p class="subtitle">
+                Customize your quiz and let AI create questions for you.
+            </p>
 
-                <div class="logo-icon">Q</div>
+            <form id="quizForm">
 
-                <p class="brand-name">QUIZGEN AI</p>
-
-                <h1>
-                    Learn Smarter.<br>
-                    <span>Test Better.</span>
-                </h1>
-
-                <p class="subtitle">
-                    Your knowledge, your challenge, your progress.
-                    Create personalized quizzes with the power of AI.
-                </p>
-
-                <button id="get-started" class="primary-btn">
-                    Get Started <span>→</span>
-                </button>
-
-                <p class="welcome-note">
-                    Your AI-powered learning journey starts here.
-                </p>
-
-            </div>
-
-            <div class="welcome-decoration decoration-one"></div>
-            <div class="welcome-decoration decoration-two"></div>
-
-        </section>
-
-
-        <!-- QUIZ SELECTION PAGE -->
-        <section id="selection-screen" class="selection-screen hidden">
-
-            <div class="selection-header">
-
-                <div class="small-logo">Q</div>
-
-                <p class="brand-name">QUIZGEN AI</p>
-
-            </div>
-
-            <div class="selection-card">
-
-                <p class="section-label">CREATE YOUR EXPERIENCE</p>
-
-                <h1>Create Your Quiz</h1>
-
-                <p class="subtitle">
-                    Customize your quiz and let AI create questions for you.
-                </p>
-
-                <form id="quizForm">
-
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-
-                        <input
-                            type="text"
-                            id="subject"
-                            placeholder="e.g. Computer Science"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="topic">Topic</label>
-
-                        <input
-                            type="text"
-                            id="topic"
-                            placeholder="e.g. Operating Systems"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-row">
-
-                        <div class="form-group">
-                            <label for="difficulty">Difficulty</label>
-
-                            <select id="difficulty">
-                                <option value="Easy">Easy</option>
-                                <option value="Medium">Medium</option>
-                                <option value="Hard">Hard</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="questionCount">Questions</label>
-
-                            <select id="questionCount">
-                                <option value="5">5 Questions</option>
-                                <option value="10">10 Questions</option>
-                                <option value="15">15 Questions</option>
-                                <option value="20">20 Questions</option>
-                            </select>
-                        </div>
-
-                    </div>
-
-                    <button type="submit" id="generateBtn" class="primary-btn">
-                        Generate My Quiz <span>→</span>
-                    </button>
-
-                    <p id="message" class="message"></p>
-
-                </form>
-
-                <div class="selection-footer">
-                    <a href="highscores.html">View High Scores</a>
+                <div class="form-group">
+                    <label for="educationLevel">Education Level</label>
+                    <select id="educationLevel" required>
+                        <option value="School">School</option>
+                        <option value="Matric">Matric</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="University">University</option>
+                        <option value="Other">Other</option>
+                    </select>
                 </div>
 
+                <div class="form-group">
+                    <label for="classLevel">Class / Grade</label>
+                    <select id="classLevel" required>
+                        <option value="Class 1">Class 1</option>
+                        <option value="Class 2">Class 2</option>
+                        <option value="Class 3">Class 3</option>
+                        <option value="Class 4">Class 4</option>
+                        <option value="Class 5">Class 5</option>
+                        <option value="Class 6" selected>Class 6</option>
+                        <option value="Class 7">Class 7</option>
+                        <option value="Class 8">Class 8</option>
+                        <option value="Class 9">Class 9</option>
+                        <option value="Class 10">Class 10</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="University">University</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject"
+                        placeholder="e.g. Computer Science" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="topic">Topic</label>
+                    <input type="text" id="topic"
+                        placeholder="e.g. Operating Systems" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="difficulty">Difficulty</label>
+                        <select id="difficulty">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="questionCount">Number of Questions</label>
+                        <input
+                            type="number"
+                            id="questionCount"
+                            min="1"
+                            max="100"
+                            step="1"
+                            value="10"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="studyImage">Upload Textbook / Notes Photo (Optional)</label>
+                    <input
+                        type="file"
+                        id="studyImage"
+                        accept="image/png,image/jpeg,image/webp"
+                    >
+                    <small>Upload a clear photo of a textbook page or notes.</small>
+                    <img id="imagePreview"
+                        alt="Selected study material preview"
+                        style="display:none; max-width:100%; max-height:220px; margin-top:12px; border-radius:10px;">
+                    <button type="button" id="removeImage"
+                        style="display:none;">
+                        Remove Image
+                    </button>
+                </div>
+
+                <button type="submit" id="generateBtn" class="primary-btn">
+                    Generate My Quiz <span>→</span>
+                </button>
+
+                <p id="message" class="message"></p>
+            </form>
+
+            <div class="selection-footer">
+                <a href="highscores.html">View High Scores</a>
             </div>
+        </div>
 
-            <button id="back-to-welcome" class="back-btn">
-                ← Back
-            </button>
+        <button id="back-to-welcome" class="back-btn">
+            ← Back
+        </button>
+    </section>
+</main>
 
-        </section>
+<script>
+    const welcomeScreen = document.getElementById("welcome-screen");
+    const selectionScreen = document.getElementById("selection-screen");
 
-    </main>
+    document.getElementById("get-started").addEventListener("click", () => {
+        welcomeScreen.classList.add("hidden");
+        selectionScreen.classList.remove("hidden");
+    });
 
-    <script>
-        const welcomeScreen = document.getElementById("welcome-screen");
-        const selectionScreen = document.getElementById("selection-screen");
+    document.getElementById("back-to-welcome").addEventListener("click", () => {
+        selectionScreen.classList.add("hidden");
+        welcomeScreen.classList.remove("hidden");
+    });
 
-        document.getElementById("get-started").addEventListener("click", () => {
-            welcomeScreen.classList.add("hidden");
-            selectionScreen.classList.remove("hidden");
-        });
+    const educationLevel = document.getElementById("educationLevel");
+    const classLevel = document.getElementById("classLevel");
 
-        document.getElementById("back-to-welcome").addEventListener("click", () => {
-            selectionScreen.classList.add("hidden");
-            welcomeScreen.classList.remove("hidden");
-        });
-    </script>
+    educationLevel.addEventListener("change", () => {
+        const level = educationLevel.value;
 
-    <script src="home.js"></script>
+        if (level === "School") {
+            classLevel.value = "Class 6";
+        } else if (level === "Matric") {
+            classLevel.value = "Class 9";
+        } else if (level === "Intermediate") {
+            classLevel.value = "1st Year";
+        } else if (level === "University") {
+            classLevel.value = "University";
+        } else {
+            classLevel.value = "Other";
+        }
+    });
 
+    const studyImage = document.getElementById("studyImage");
+    const imagePreview = document.getElementById("imagePreview");
+    const removeImage = document.getElementById("removeImage");
+
+    studyImage.addEventListener("change", () => {
+        const file = studyImage.files[0];
+
+        if (!file) return;
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("Please upload an image smaller than 5 MB.");
+            studyImage.value = "";
+            return;
+        }
+
+        imagePreview.src = URL.createObjectURL(file);
+        imagePreview.style.display = "block";
+        removeImage.style.display = "inline-block";
+    });
+
+    removeImage.addEventListener("click", () => {
+        studyImage.value = "";
+        imagePreview.src = "";
+        imagePreview.style.display = "none";
+        removeImage.style.display = "none";
+    });
+</script>
+
+<script src="home.js"></script>
 </body>
 </html>
